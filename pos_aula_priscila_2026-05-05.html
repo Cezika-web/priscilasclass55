@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Resumo Pós-Aula — Priscila — CZK English</title>
+
+  <style>
+    :root{
+      --page-bg: #f4f7fa;
+      --card-bg: #fff;
+      --accent: #2f86e6;
+      --accent-dark: #1f6fd1;
+      --green: #36b37e;
+      --muted: #6b7280;
+      --border: #e6eef8;
+      --box-radius: 12px;
+      --card-width: 720px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      padding:0;
+      background:var(--page-bg);
+      font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:48px 20px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--card-width);
+      background:var(--card-bg);
+      border-radius:18px;
+      padding:28px;
+      box-shadow:0 6px 22px rgba(33,47,60,0.06);
+      border:1px solid rgba(15,33,64,0.03);
+    }
+
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      margin-bottom:8px;
+    }
+
+    .badge{
+      background:linear-gradient(180deg,#fff,#f2fbff);
+      border:1px solid var(--border);
+      padding:8px 12px;
+      border-radius:999px;
+      color:var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+    }
+
+    h1{
+      margin:0;
+      font-size:1.3rem;
+      color:#0f1724;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:0.92rem;
+      margin-top:6px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      border:none;
+      background:var(--accent);
+      color:#fff;
+      text-decoration:none;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 6px 14px rgba(47,134,230,0.12);
+    }
+
+    .btn.secondary{
+      background:#fff;
+      color:var(--accent);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+
+    main{margin-top:18px;}
+    section{margin-top:18px;}
+
+    .panel{
+      background:#fbfdff;
+      border-radius:12px;
+      padding:16px;
+      border:1px solid var(--border);
+    }
+
+    .outline-card{
+      border-radius:10px;
+      border:1px solid var(--border);
+      padding:16px;
+      background:#fff;
+    }
+
+    /* Vocabulary boxes */
+    .vocab-grid{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+
+    .vocab{
+      flex:1;
+      min-width:220px;
+      border-radius:10px;
+      padding:14px;
+      border:2px solid #dfeefe;
+      background:#fff;
+    }
+
+    .vocab.green{
+      border-color:#c9f3dc;
+      background:#f5fff6;
+    }
+
+    .vocab h3{
+      margin:0;
+      font-size:1rem;
+      color:#154360;
+    }
+
+    .vocab p{
+      margin:8px 0 0 0;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+
+    /* Transcrição / gravação buttons */
+    .media-row{
+      display:flex;
+      gap:14px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+
+    .media-btn{
+      background:#fff;
+      border:1px solid var(--border);
+      padding:12px 16px;
+      border-radius:10px;
+      font-weight:700;
+      color:var(--accent);
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      min-width:200px;
+      justify-content:center;
+    }
+
+    /* Homework box */
+    .homework{
+      background:#f3fff6;
+      border:1px solid #d7f5df;
+      border-radius:10px;
+      padding:14px;
+      margin-top:10px;
+    }
+
+    /* ===== TALK TIME – TABELA RETANGULAR ===== */
+    .speaking{
+      margin-top:18px;
+      padding:16px;
+      border-radius:12px;
+      background:linear-gradient(180deg,#ffffff,#fbfdff);
+      border:1px solid var(--border);
+      max-width:640px;
+    }
+
+    .speaking h2{
+      margin:0 0 10px 0;
+      font-size:1.05rem;
+      color:#0f1724;
+    }
+
+    .talk-table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:10px;
+      overflow:hidden;
+      background:#fff;
+      border:1px solid #e1e9f5;
+      font-size:0.9rem;
+    }
+
+    .talk-table th,
+    .talk-table td{
+      padding:8px 10px;
+      text-align:left;
+    }
+
+    .talk-table th{
+      background:#eef4ff;
+      color:#1b3556;
+      font-weight:700;
+      border-bottom:1px solid #dde6fa;
+    }
+
+    .row-teacher{
+      background:#e7f2ff; /* azul clarinho */
+    }
+
+    .row-student{
+      background:#e8f7ef; /* verde clarinho */
+    }
+
+    .talk-label{
+      font-weight:700;
+    }
+
+    .talk-percent{
+      font-weight:700;
+      color:#0f1724;
+    }
+
+    .talk-time{
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      font-size:0.9rem;
+      text-align:center;
+    }
+
+    /* responsive */
+    @media (max-width:720px){
+      .card{padding:18px;border-radius:14px;}
+      .vocab-grid{flex-direction:column;}
+      .media-row{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <article class="card" role="main">
+      <header>
+        <div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <span class="badge">PÓS-AULA</span>
+            <h1>Descrição de vídeos — Mr. Bean, verbos e phrasal verbs</h1>
+          </div>
+          <div class="meta" style="margin-top:8px;">
+            <strong>Professor:</strong> César &nbsp;•&nbsp;
+            <strong>Aluno:</strong> Priscila &nbsp;•&nbsp;
+            <strong>Data:</strong> 05/05/2026
+          </div>
+        </div>
+
+        <div class="actions">
+          <a class="btn" href="#" onclick="window.print();return false;">Imprimir / Salvar PDF</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="panel">
+          <p style="margin:0;font-weight:600;color:#08325a;">
+            📘 Aula focada em listening rápido, descrição de vídeos, verbos de ação, advérbios de frequência e construção de frases em inglês.
+          </p>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Resumo da Aula</h2>
+          <div class="outline-card">
+            <p style="margin:0 0 8px 0;">
+              A aula começou com uma breve conversa sobre o fim de semana, em que Priscila comentou que foi para São Paulo e visitou um museu. Depois, revisamos rapidamente a <strong>Área do Aluno</strong>, principalmente as atividades relacionadas a <strong>there is / there are</strong> e ao vocabulário de aulas anteriores, como <em>habits, healthy, helpful, procrastinator</em> e <em>show up</em>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              Em seguida, fizemos um warm-up com um vídeo de top 10 sobre coisas que fazem as pessoas envelhecerem mais rápido. A partir dele, trabalhamos o verbo <strong>age</strong> como ação de “envelhecer” e também como substantivo “idade”. Também apareceram termos como <strong>smoking</strong>, <strong>sun exposure</strong>, <strong>poor diet</strong>, <strong>alcohol</strong>, <strong>obesity</strong>, <strong>loneliness</strong> e <strong>dehydration</strong>. A aula conectou esse conteúdo aos <strong>advérbios de frequência</strong>, como <em>usually, rarely, hardly ever</em> e <em>never</em>.
+            </p>
+            <p style="margin:0 0 8px 0;">
+              A parte principal foi uma atividade de descrição de vídeos curtos do Mr. Bean. Primeiro, Priscila descreveu usando português e inglês misturados. Depois, revisamos vocabulário e estruturas para ela repetir a descrição com mais precisão. Trabalhamos bastante o <strong>present continuous</strong>, como em <em>he is looking at himself</em>, <em>he is making funny faces</em> e <em>he is pretending to play the guitar</em>.
+            </p>
+            <p style="margin:0;">
+              No final, fizemos uma atividade de construção de frases chamada <strong>Build Backwards</strong>, em que o professor dava o final da frase e Priscila precisava criar o começo. Isso ajudou a revisar <strong>because</strong>, passado com <strong>didn’t + verbo base</strong>, e a diferença entre <strong>fight</strong>, <strong>argue</strong> e <strong>discuss</strong>.
+            </p>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Key Vocabulary</h2>
+          <div class="vocab-grid">
+            <div class="vocab">
+              <h3>Look at</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) olhar para</em><br>
+                <small>He is looking at himself in the mirror.</small>
+              </p>
+            </div>
+            <div class="vocab green">
+              <h3>Pretend</h3>
+              <p style="margin-top:8px;font-size:0.92rem;color:var(--muted);">
+                <em>(pt) fingir</em><br>
+                <small>He is pretending to play the guitar.</small>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- NOVOS TÓPICOS: VOCABULÁRIO DA AULA, FRASES MODELO, CORREÇÕES -->
+        <section>
+          <h2 style="margin-bottom:8px;">Vocabulário da aula</h2>
+          <div class="outline-card">
+            <h3 style="margin-top:0;">Listening e warm-up</h3>
+            <ul>
+              <li><strong>guess</strong> – adivinhar / chutar um palpite</li>
+              <li><strong>Guess what?</strong> – Adivinha? / Sabe de uma coisa?</li>
+              <li><strong>age</strong> – idade; também pode ser o verbo envelhecer</li>
+              <li><strong>the fastest</strong> – da maneira mais rápida</li>
+              <li><strong>smoking</strong> – fumar / tabagismo</li>
+              <li><strong>sun exposure</strong> – exposição ao sol</li>
+              <li><strong>poor diet</strong> – alimentação ruim / alimentação pobre em qualidade</li>
+              <li><strong>alcohol</strong> – álcool</li>
+              <li><strong>lonely</strong> – sozinho(a), solitário(a)</li>
+              <li><strong>loneliness</strong> – solidão</li>
+              <li><strong>alone</strong> – sozinho(a), sem outras pessoas junto</li>
+              <li><strong>dehydration</strong> – desidratação</li>
+              <li><strong>liters</strong> – litros</li>
+            </ul>
+
+            <h3>Advérbios de frequência</h3>
+            <ul>
+              <li><strong>always</strong> – sempre</li>
+              <li><strong>usually</strong> – geralmente / normalmente</li>
+              <li><strong>often</strong> – frequentemente</li>
+              <li><strong>sometimes</strong> – às vezes</li>
+              <li><strong>rarely</strong> – raramente</li>
+              <li><strong>hardly ever</strong> – quase nunca</li>
+              <li><strong>never</strong> – nunca</li>
+            </ul>
+
+            <h3>Descrição dos vídeos</h3>
+            <ul>
+              <li><strong>interrogation room</strong> – sala de interrogatório</li>
+              <li><strong>mirror</strong> – espelho</li>
+              <li><strong>look at</strong> – olhar para</li>
+              <li><strong>look back</strong> – olhar para trás</li>
+              <li><strong>look for</strong> – procurar</li>
+              <li><strong>himself</strong> – ele mesmo</li>
+              <li><strong>funny faces</strong> – caretas / caras engraçadas</li>
+              <li><strong>pretend</strong> – fingir</li>
+              <li><strong>give the middle finger</strong> – mostrar o dedo do meio</li>
+              <li><strong>finger</strong> – dedo</li>
+              <li><strong>embarrassed</strong> – envergonhado(a), constrangido(a)</li>
+              <li><strong>refuse</strong> – recusar</li>
+              <li><strong>hug</strong> – abraço</li>
+              <li><strong>shake hands</strong> – apertar as mãos / cumprimentar com aperto de mão</li>
+              <li><strong>cheek</strong> – bochecha / rosto</li>
+              <li><strong>award</strong> – prêmio</li>
+              <li><strong>stage</strong> – palco</li>
+              <li><strong>win / won</strong> – ganhar, vencer / ganhou, venceu</li>
+              <li><strong>leave / left</strong> – sair / saiu</li>
+            </ul>
+
+            <h3>Phrasal verbs e verbos importantes</h3>
+            <ul>
+              <li><strong>wake up</strong> – acordar</li>
+              <li><strong>pick up</strong> – pegar / buscar / continuar uma fala, dependendo do contexto</li>
+              <li><strong>get away</strong> – fugir / escapar</li>
+              <li><strong>hide and seek</strong> – esconde-esconde</li>
+              <li><strong>argue</strong> – discutir / bater boca</li>
+              <li><strong>discuss</strong> – discutir um assunto, debater de forma mais neutra</li>
+              <li><strong>fight</strong> – lutar / brigar fisicamente</li>
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2 style="margin-bottom:8px;">Frases modelo da aula</h2>
+          <div class="outline-card">
+            <ul>
+              <li>I went to São Paulo.</li>
+              <li>I went to a museum.</li>
+              <li>Guess what?</li>
+              <li>I usually eat healthy food.</li>
+              <li>I rarely drink alcohol.</li>
+              <li>I hardly ever drink alcohol.</li>
+              <li>He is in an interrogation room.</li>
+              <li>He is looking at himself in the mirror.</li>
+              <li>He is making funny faces.</li>
+              <li>He is pretending to play the guitar.</li>
+              <li>Mr. Bean starts to give the middle finger to people on the street.</li>
+              <li>He refuses a hug.</li>
+              <li>He shakes hands with her.</li>
+              <li>He refuses a kiss on the cheek.</li>
+              <li>He won an award.</li>
+              <li>He left the stage.</li>
+              <li>I didn’t go running because it was raining.</li>
+              <li>I argued with my friends, but in the end everything was fine.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ✅ NOVA SEÇÃO FIXA: CORREÇÕES IMPORTANTES -->
+        <section>
+          <h2 style="margin-bottom:8px;">Correções importantes</h2>
+          <div class="outline-card">
+            <ul>
+              <li><strong>Look at x look for</strong><br>
+                <span style="color:var(--muted);">Look at</span> = olhar para. <span style="color:var(--muted);">Look for</span> = procurar.<br>
+                ❌ <em>He is looking for himself.</em><br>
+                ✅ <em>He is looking at himself.</em>
+              </li>
+              <li><strong>Uso de “himself”</strong><br>
+                Para dizer “ele mesmo”, usamos <strong>himself</strong>.<br>
+                ✅ <em>He is looking at himself in the mirror.</em>
+              </li>
+              <li><strong>Artigo antes de som de vogal: an</strong><br>
+                Como <em>interrogation</em> começa com som de vogal, usamos <strong>an</strong>.<br>
+                ❌ <em>He is a interrogation room.</em><br>
+                ✅ <em>He is in an interrogation room.</em>
+              </li>
+              <li><strong>Present continuous para descrever ações acontecendo</strong><br>
+                Para descrever o vídeo, usamos bastante <strong>is + verbo-ing</strong>.<br>
+                ✅ <em>He is dancing.</em><br>
+                ✅ <em>He is making funny faces.</em><br>
+                ✅ <em>He is pretending to play the guitar.</em>
+              </li>
+              <li><strong>Pretend não é “pretender”</strong><br>
+                <strong>Pretend</strong> significa <strong>fingir</strong>. Para “pretender”, geralmente usamos <em>intend</em> ou outras estruturas, dependendo do contexto.<br>
+                ✅ <em>He is pretending to play the guitar.</em> = Ele está fingindo tocar guitarra.
+              </li>
+              <li><strong>Start + to + verbo base</strong><br>
+                Depois de <strong>start</strong>, usamos o outro verbo na forma base com <strong>to</strong>.<br>
+                ❌ <em>Mr. Bean starts gives...</em><br>
+                ✅ <em>Mr. Bean starts to give the middle finger.</em>
+              </li>
+              <li><strong>Terceira pessoa do singular no presente</strong><br>
+                Com <strong>he / she / it</strong>, o verbo principal recebe <strong>-s</strong> no presente simples.<br>
+                ✅ <em>He refuses a hug.</em><br>
+                ✅ <em>He shakes hands with her.</em><br>
+                ✅ <em>Mr. Bean starts to give...</em>
+              </li>
+              <li><strong>A + substantivo singular</strong><br>
+                Depois de <strong>a</strong>, o substantivo precisa ficar no singular.<br>
+                ❌ <em>a kisses</em><br>
+                ✅ <em>a kiss</em><br>
+                ✅ <em>He refuses a kiss on the cheek.</em>
+              </li>
+              <li><strong>For her x to her x with her</strong><br>
+                <strong>For her</strong> = por ela / no lugar dela. <strong>To her</strong> = para ela. <strong>With her</strong> = com ela.<br>
+                ✅ <em>He shakes hands with her.</em>
+              </li>
+              <li><strong>Didn’t + verbo base</strong><br>
+                Quando usamos <strong>didn’t</strong>, o verbo principal volta para a forma base.<br>
+                ❌ <em>I didn’t went running.</em><br>
+                ✅ <em>I didn’t go running.</em>
+              </li>
+              <li><strong>Fight x argue x discuss</strong><br>
+                <strong>Fight</strong> é brigar fisicamente / lutar. <strong>Argue</strong> é discutir, bater boca. <strong>Discuss</strong> é debater um assunto de forma mais neutra.<br>
+                ✅ <em>I argued with my friends, but in the end everything was fine.</em>
+              </li>
+              <li><strong>Pronúncia: liters / litters</strong><br>
+                Em inglês americano, o <strong>t</strong> entre vogais pode soar como um “r” fraco: <em>liters</em>. Em inglês britânico, o som de <strong>t</strong> costuma aparecer com mais clareza: <em>litres/liters</em>.
+              </li>
+            </ul>
+          </div>
+        </section>
+        <!-- ✅ FIM DA NOVA SEÇÃO -->
+
+        <section>
+          <h2 style="margin-bottom:8px;">Transcrição &amp; Gravação</h2>
+          <div class="media-row">
+            <!-- Transcrição sem link (apenas botão) -->
+            <a class="media-btn" href="#" role="button">📄 Acessar transcrição</a>
+
+            <!-- Vídeo da aula com o link que você mandou -->
+            <a
+              class="media-btn"
+              href="https://youtu.be/f0l8rJi4Icw"
+              target="_blank"
+              rel="noopener noreferrer"
+              role="button"
+              style="background:linear-gradient(180deg,#1f6fd1,#2f86e6);color:#fff;border:none;min-width:260px;"
+            >
+              🎥 Assistir gravação (acesso privado)
+            </a>
+          </div>
+        </section>
+
+        <!-- ===== TABELA DE DISTRIBUIÇÃO DE FALA ===== -->
+        <section class="speaking" aria-label="Distribuição de fala">
+          <h2>Tempo de Fala (Talk Time)</h2>
+          <table class="talk-table">
+            <thead>
+              <tr>
+                <th>Quem falou</th>
+                <th>Porcentagem</th>
+                <th>Duração aproximada</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row-teacher">
+                <td><span class="talk-label">César (Professor)</span></td>
+                <td><span class="talk-percent">66%</span></td>
+                <td class="talk-time">~40 minutos</td>
+              </tr>
+              <tr class="row-student">
+                <td><span class="talk-label">Priscila</span></td>
+                <td><span class="talk-percent">34%</span></td>
+                <td class="talk-time">~20 minutos</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <!-- ===== FIM TABELA ===== -->
+
+        <section>
+          <h2 style="margin-bottom:8px;">Homework</h2>
+          <div class="homework">
+            <p style="margin:0 0 8px 0;">
+              📌 <strong>Lição de casa:</strong>
+            </p>
+            <ul style="margin:0 0 6px 18px;padding:0;font-size:0.94rem;color:var(--muted);">
+              <li>Ler este pós-aula de <strong>2 a 3 vezes na semana</strong>.</li>
+              <li>Entrar na <strong>Área do Aluno</strong> e revisar as atividades já disponíveis, principalmente as de <strong>there is / there are</strong> e vocabulário das aulas anteriores.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:14px;">
+            <a class="btn" href="https://wa.me" style="background:#25D366;border-radius:10px;box-shadow:none;">
+              💬 Falar comigo no WhatsApp
+            </a>
+          </div>
+        </section>
+
+      </main>
+
+      <footer>
+        <p style="margin:18px 0 0 0;color:var(--muted);font-size:0.9rem;">
+          © 2025 CZK English • Este conteúdo é exclusivo para fins educacionais. • Suporte: czkenglish@gmail.com
+        </p>
+      </footer>
+    </article>
+  </div>
+</body>
+</html>
